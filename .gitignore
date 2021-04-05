@@ -65,3 +65,4 @@ buck-out/
 *GoogleService-Info.plist
 
 support-files/references/build-time.json
+config.bat

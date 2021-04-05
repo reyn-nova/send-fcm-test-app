@@ -3,11 +3,11 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "build-android": "npm run bundle-android; node support-files/record-start-time.js; cd android; ./gradlew assemblerelease; cd ..; node support-files/record-end-time.js; npx ts-node support-files/apk-renamer.js; node support-files/open-file-location.js",
+    "build-android": "node init && npm run bundle-android; node support-files/record-start-time.js; cd android; ./gradlew assemblerelease; cd ..; node support-files/record-end-time.js; npx ts-node support-files/apk-renamer.js; node support-files/open-file-location.js",
     "bundle-android": "npx react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res",
     "bundle-ios": "npx react-native bundle --entry-file ./index.js --platform ios --bundle-output ios/main.jsbundle --assets-dest ios",
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
-    "start": "npx react-native start",
+    "start": "node init && npx react-native start",
     "test": "jest"
   },
   "dependencies": {
